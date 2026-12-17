@@ -1,825 +1,354 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Equilibra · Perder peso de forma consciente</title>
-<meta name="description" content="Perder peso sem lutar contra ti. Três meses com uma psicoterapeuta e uma nutricionista, lado a lado, num grupo pequeno e online. 1.ª edição de 10 de fevereiro a 10 de maio de 2027.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#FAF7EF">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Equilibra · Perder peso de forma consciente">
-<meta property="og:description" content="Três meses com Lisa Bompastor e Sara Lucas. Psicologia, Nutrição e Movimento num só programa, para 8 a 14 pessoas.">
-<meta property="og:image" content="https://pedalexsilva.github.io/equilibra-site/img/marca/og.jpg">
-<meta property="og:url" content="https://pedalexsilva.github.io/equilibra-site/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="img/marca/favicon.png">
-<link rel="preload" href="fonts/gidole.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/duas-sofa.webp" as="image" fetchpriority="high">
-<style>
-  @font-face { font-family: 'Gidole'; src: url('fonts/gidole.woff2') format('woff2'); font-display: swap; }
-  @font-face { font-family: 'Brittany'; src: url('fonts/brittany.woff2') format('woff2'); font-display: swap; }
-
-  /* Paleta da identidade final (24 nov 2026). Um só acento: terracota.
-     O dourado (#B88A00) só aparece em traços; em texto usa-se --ouro-texto (AA). */
-  :root {
-    --branco: #FFFFFF;
-    --creme: #FAF7EF;
-    --creme-2: #F4EEE1;
-    --areia: #EBD5B5;
-    --pessego: #F5B08E;
-    --terracota: #D99575;
-    --acento: #A85B3B;
-    --oliva: #AAAE79;
-    --ouro: #B88A00;
-    --ouro-texto: #8C6A00;
-    --champanhe: #C1B77D;
-    --castanho: #795C47;
-    --tinta: #56402F;
-    --escuro: #3E2D21;
-    --escuro-2: #4A3628;
-
-    --texto: 'Gidole', ui-sans-serif, system-ui, sans-serif;
-    --mao: 'Brittany', cursive;
-
-    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
-    --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 9rem;
-
-    --t-peq: .8125rem;
-    --t-corpo: 1.125rem;
-    --t-lead: clamp(1.2rem, 1.05rem + .55vw, 1.4rem);
-    --t-h3: clamp(1.45rem, 1.2rem + .9vw, 1.95rem);
-    --t-h2: clamp(2.2rem, 1.5rem + 2.8vw, 3.9rem);
-    --t-h1: clamp(2.9rem, 1.7rem + 4.6vw, 5.9rem);
-
-    --largura: 76rem;
-    --margem: clamp(1.25rem, 4vw, 3rem);
-    --sair: cubic-bezier(.16, 1, .3, 1);
-    --fio: #CDB9A3;
-    --r-controlo: 10px;
-    --r-cartao: 12px;
-    --r-painel: 16px;
-    --sombra: 0 1px 2px rgba(62, 45, 33, .06), 0 16px 32px -20px rgba(62, 45, 33, .22);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
-  body { margin: 0; background: var(--creme); color: var(--tinta); font: var(--t-corpo)/1.6 var(--texto);
-         -webkit-font-smoothing: antialiased; overflow-x: clip;
-         font-size-adjust: from-font; /* o texto não salta quando a Gidole acaba de carregar */ }
-  img { display: block; max-width: 100%; height: auto; }
-  a { color: inherit; }
-  h1, h2, h3, p, ol, ul, dl, dd, figure, blockquote { margin: 0; }
-  ul, ol { padding: 0; list-style: none; }
-  h1, h2, h3 { font-weight: 400; color: var(--castanho); text-wrap: balance; }
-  p { text-wrap: pretty; }
-  :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 2px; }
-
-  .contentor { width: 100%; max-width: var(--largura); margin-inline: auto; padding-inline: var(--margem); }
-  .rotulo { font-size: .9375rem; letter-spacing: .01em; color: var(--castanho); }
-  /* Assinatura: o traço vertical dourado do logótipo abre cada secção */
-  .rotulo:not(.papel) { display: flex; align-items: center; gap: var(--s-3); }
-  .rotulo:not(.papel)::before { content: ""; flex: none; width: 1px; height: 1.25rem; background: var(--ouro); }
-  .rodape .rotulo::before, .cartao .rotulo::before { display: none; }
-  /* ATENÇÃO: o brittany.woff2 não tem acentos, cedilhas nem º/ª: usar só palavras sem esses caracteres. */
-  /* a Brittany tem um x muito pequeno: sem este reset, o font-size-adjust do body aumenta-a e as hastes saem da linha */
-  .mao { font-family: var(--mao); font-size-adjust: none; color: var(--ouro-texto); letter-spacing: 0; text-transform: none; font-weight: 400; }
-  .seccao { padding-block: clamp(var(--s-8), 10vw, var(--s-10)); }
-  .seccao h2 { font-size: var(--t-h2); line-height: 1.02; letter-spacing: -.025em; }
-
-  /* Botões */
-  .botao { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--s-3);
-           min-height: 3.5rem; padding: 0 var(--s-6); border: 0; border-radius: var(--r-controlo); cursor: pointer;
-           background: var(--castanho); color: var(--branco); font: inherit; font-size: 1.0625rem; text-decoration: none;
-           transition: background-color .2s var(--sair); }
-  .botao:hover { background: var(--escuro-2); }
-  .botao-claro { background: var(--creme); color: var(--escuro); }
-  .botao-claro:hover { background: var(--branco); }
-  .ligacao { color: var(--castanho); text-decoration: underline; text-decoration-color: var(--fio);
-             text-decoration-thickness: 1px; text-underline-offset: .35em; }
-  .ligacao-toque { display: inline-flex; align-items: center; min-height: 44px; }
-  .ligacao:hover { text-decoration-color: var(--acento); color: var(--tinta); }
-
-  /* Cabeçalho */
-  .topo { position: sticky; top: 0; z-index: 30; background: var(--creme); border-bottom: 1px solid transparent; transition: border-color .3s; }
-  .topo.fio { border-bottom-color: var(--areia); }
-  .topo .contentor { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-6); height: 5rem; }
-  .topo img { height: 2.75rem; width: auto; }
-  .topo nav { justify-self: center; display: flex; gap: var(--s-6); font-size: .975rem; }
-  .topo nav a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: none; color: var(--castanho); }
-  .topo > .contentor > a { display: inline-flex; align-items: center; min-height: 44px; }
-  .topo-accoes { display: flex; align-items: center; gap: var(--s-2); }
-  .menu-botao { display: none; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--areia);
-                border-radius: var(--r-controlo); background: transparent; color: var(--castanho); font: inherit; font-size: .975rem; cursor: pointer; }
-  .menu-botao:hover { background: var(--creme-2); color: var(--tinta); }
-  .saltar { position: absolute; left: var(--s-4); top: var(--s-2); z-index: 60; padding: var(--s-3) var(--s-4); border-radius: 4px;
-            background: var(--castanho); color: var(--branco); text-decoration: none; transform: translateY(-200%); }
-  .saltar:focus-visible { transform: none; }
-  main:focus { outline: none; }
-  .topo nav a:hover { color: var(--tinta); }
-  .topo .botao { min-height: 2.75rem; padding: 0 var(--s-5); font-size: .975rem; box-shadow: none; }
-  @media (max-width: 1120px) {
-    .topo .contentor { grid-template-columns: auto auto; justify-content: space-between; }
-    .menu-botao { display: inline-flex; }
-    .topo nav { display: none; position: absolute; inset: 100% 0 auto; justify-self: stretch; width: 100%; padding: var(--s-2) var(--margem) var(--s-5);
-                flex-direction: column; gap: 0; background: var(--creme); border-bottom: 1px solid var(--areia);
-                box-shadow: var(--sombra); }
-    .topo.menu-aberto nav { display: flex; }
-    .topo nav a { min-height: 48px; font-size: 1.1rem; border-bottom: 1px solid var(--areia); }
-    .topo nav a:last-child { border-bottom: 0; }
-  }
-  @media (max-width: 420px) { .topo img { height: 2.3rem; } .topo .botao { padding: 0 var(--s-4); } .menu-botao span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .menu-botao { padding: 0 var(--s-3); min-width: 44px; justify-content: center; } }
-
-  /* Abertura: assimétrica, texto à esquerda, colagem à direita */
-  .abertura { min-height: calc(100dvh - 5rem); display: grid; align-items: center; padding-block: var(--s-7) var(--s-8); overflow-x: clip; }
-  .abertura-grelha { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); align-items: center; }
-  .abertura .rotulo { align-items: flex-start; }
-  .abertura .rotulo::before { margin-top: .125rem; }
-  .abertura h1 { margin-top: var(--s-5); font-size: var(--t-h1); line-height: .98; letter-spacing: -.03em; max-width: 12ch; }
-  .abertura h1 .linha { display: block; overflow: hidden; padding-bottom: .06em; }
-  .abertura h1 .linha > span { display: inline-block; }
-  .abertura h1 em { font-style: normal; color: var(--acento); }
-  .abertura .lead { margin-top: var(--s-6); max-width: 36ch; font-size: var(--t-lead); line-height: 1.5; }
-  .abertura .accoes { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
-
-  .confianca { margin-top: var(--s-8); padding-top: var(--s-5); border-top: 1px solid var(--areia);
-               display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); align-items: center; max-width: 34rem; }
-  .confianca .caras { display: flex; }
-  .confianca .caras img { width: 3rem; height: 3rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--creme); }
-  .confianca .caras img + img { margin-left: -.75rem; }
-  .confianca p { font-size: .95rem; line-height: 1.45; color: var(--castanho); }
-  .confianca p strong { font-weight: 400; color: var(--tinta); }
-
-  /* A fotografia sozinha: é o momento do ecrã */
-  .colagem .principal { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; border-radius: 2px; }
-
-  @media (max-width: 900px) {
-    .abertura { min-height: 0; }
-    .abertura-grelha { grid-template-columns: 1fr; gap: var(--s-8); }
-    .colagem { max-width: 30rem; }
-  }
-
-  /* Faixa: o programa numa linha, parada */
-  .faixa { border-block: 1px solid var(--areia); background: var(--creme-2); }
-  .faixa ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2) var(--s-4); padding-block: var(--s-5); }
-  .faixa li { display: flex; align-items: center; gap: var(--s-4); font-size: 1.0625rem; color: var(--castanho); white-space: nowrap; }
-  @media (max-width: 1120px) { .faixa ul { justify-content: center; column-gap: var(--s-5); } .faixa li + li::before { display: none; } }
-  .faixa li + li::before { content: "·"; color: var(--fio); }
-
-  /* Porque é diferente */
-  .diferente-grelha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7) var(--s-9); align-items: start; }
-  .diferente-grelha > div:first-child { position: sticky; top: 7.5rem; }
-  .diferente-grelha > div:first-child p { margin-top: var(--s-5); max-width: 34ch; font-size: var(--t-lead); line-height: 1.5; }
-  .linhas { border-top: 1px solid var(--areia); counter-reset: linha; }
-  .linhas li { counter-increment: linha; display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--s-2) var(--s-4);
-               padding-block: var(--s-6); border-bottom: 1px solid var(--areia); }
-  .linhas li::before { content: counter(linha); grid-row: span 2; font-size: 1rem; font-variant-numeric: tabular-nums; color: var(--castanho); padding-top: .4em; }
-  .linhas h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -.01em; }
-  .linhas p { max-width: 46ch; }
-  @media (max-width: 900px) { .diferente-grelha { grid-template-columns: 1fr; } .diferente-grelha > div:first-child { position: static; } }
-  @media (max-width: 480px) { .linhas li { grid-template-columns: 1fr; } .linhas li::before { grid-row: auto; padding-top: 0; } }
-
-  /* Método em zigue-zague */
-  .metodo { background: var(--branco); }
-  .metodo-topo { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-6) var(--s-8); align-items: end; }
-  .metodo-topo p { font-size: var(--t-lead); line-height: 1.5; max-width: 36ch; }
-  .zz { margin-top: var(--s-9); display: grid; gap: clamp(var(--s-8), 9vw, var(--s-10)); }
-  .zz article { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-6) var(--s-9); align-items: center; }
-  .zz article:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-  .zz article:nth-child(even) figure { order: 2; }
-  .zz figure { position: relative; overflow: hidden; border-radius: 2px; }
-  .zz figure img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-  .zz article:nth-child(2) figure img { aspect-ratio: 4 / 5; }
-  .zz .mao { font-size: 2.5rem; line-height: 1.6; }
-  .zz h3 { margin-top: var(--s-3); font-size: var(--t-h2); line-height: 1; letter-spacing: -.025em; }
-  .zz p { margin-top: var(--s-5); max-width: 40ch; }
-  .zz ul { margin-top: var(--s-5); border-top: 1px solid var(--areia); max-width: 30rem; }
-  .zz li { padding-block: var(--s-3); border-bottom: 1px solid var(--areia); font-size: 1rem; color: var(--castanho); }
-  @media (max-width: 860px) {
-    .metodo-topo, .zz article, .zz article:nth-child(even) { grid-template-columns: 1fr; }
-    .zz article:nth-child(even) figure { order: 0; }
-    .zz article:nth-child(2) figure img { aspect-ratio: 5 / 4; }
-  }
-
-  /* O que inclui: secção suave em creme, cartões brancos */
-  .inclui { background: var(--creme-2); }
-  .inclui-topo { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-6) var(--s-8); align-items: end; }
-  .inclui-topo p { font-size: var(--t-lead); line-height: 1.5; max-width: 38ch; }
-  .bento { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(15rem, auto); gap: var(--s-4); }
-  .tile { position: relative; overflow: hidden; padding: var(--s-6); border-radius: var(--r-cartao); background: var(--branco);
-          border: 1px solid var(--areia); display: flex; flex-direction: column; }
-  .tile .num { font-size: clamp(3rem, 2.2rem + 2.6vw, 4.5rem); line-height: .9; letter-spacing: -.04em; color: var(--castanho); font-variant-numeric: tabular-nums; }
-  .tile h3 { margin-top: var(--s-3); font-size: 1.375rem; line-height: 1.2; color: var(--tinta); }
-  .tile p { margin-top: var(--s-2); color: var(--castanho); font-size: 1rem; line-height: 1.5; }
-  .tile-a { grid-column: span 2; grid-row: span 2; }
-  .tile-a > p { margin-bottom: var(--s-5); }
-  .tile-d { grid-column: span 2; }
-  .tile-f { grid-column: span 3; padding: 0; }
-  .tile-f img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-
-  /* tile A: o calendário dos encontros, a cor diz quem conduz (Lisa terracota, Sara oliva) */
-  .carrossel { margin-top: auto; border-top: 1px solid var(--areia); }
-  .carrossel li { display: grid; grid-template-columns: 4rem 1fr auto; gap: var(--s-3); align-items: baseline;
-                  padding-block: var(--s-2); border-bottom: 1px solid var(--areia); font-size: 1rem; line-height: 1.4; color: var(--tinta); }
-  .carrossel li:last-child { border-bottom: 0; }
-  .carrossel .data { color: var(--castanho); font-variant-numeric: tabular-nums; font-size: .9375rem; }
-  .carrossel .q { font-size: .875rem; color: var(--castanho); display: inline-flex; align-items: center; gap: var(--s-2); white-space: nowrap; }
-  .carrossel .q::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--cor, var(--champanhe)); }
-  .carrossel .pausa, .carrossel .pausa .data { color: var(--castanho); }
-
-  /* tile B: 12 semanas, 2 treinos por semana, na cor da Sara */
-  .semanas { margin-top: auto; padding-top: var(--s-5); display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
-  .semanas span { display: grid; gap: 4px; }
-  .semanas i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--oliva); }
-
-  /* tile C: as duas */
-  .duas { margin-top: auto; padding-top: var(--s-5); display: grid; gap: var(--s-2); }
-  .duas div { display: grid; grid-template-columns: 2.4rem 1fr; gap: var(--s-3); align-items: center; font-size: .95rem; color: var(--tinta); }
-  .duas img { width: 2.4rem; height: 2.4rem; border-radius: 50%; object-fit: cover; }
-
-  /* tile D: o que está na plataforma */
-  .fichas { margin-top: auto; padding-top: var(--s-5); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s-5); }
-  .fichas li { padding-block: var(--s-2); border-top: 1px solid var(--areia); font-size: .9375rem; color: var(--tinta); }
-  @media (max-width: 560px) { .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-  @media (max-width: 980px) {
-    .inclui-topo { grid-template-columns: 1fr; }
-    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .tile-a, .tile-d, .tile-f { grid-column: span 2; }
-    .tile-a { grid-row: auto; }
-    .tile-f { min-height: 16rem; }
-  }
-  @media (max-width: 560px) { .bento { grid-template-columns: 1fr; } .tile-a, .tile-d, .tile-f { grid-column: auto; } }
-
-  /* Três fases com fio que se preenche ao fazer scroll */
-  .fases-grelha { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-7) var(--s-9); }
-  .fases-grelha > div:first-child p { margin-top: var(--s-5); max-width: 32ch; font-size: var(--t-lead); line-height: 1.5; }
-  .percurso { position: relative; padding-left: var(--s-7); }
-  .percurso::before { content: ""; position: absolute; left: .5rem; top: .75rem; bottom: .75rem; width: 1px; background: var(--champanhe); }
-  .percurso li { position: relative; padding-bottom: var(--s-8); }
-  .percurso li:last-child { padding-bottom: 0; }
-  .percurso li::before { content: ""; position: absolute; left: calc(var(--s-7) * -1); top: .75rem; width: 1rem; height: 1rem; border-radius: 50%;
-                         background: var(--creme); border: 2px solid var(--acento); z-index: 1; }
-  .percurso .mao { font-size: 2.25rem; line-height: 1.6; }
-  .percurso h3 { margin-top: var(--s-2); font-size: var(--t-h3); line-height: 1.15; }
-  .percurso p { margin-top: var(--s-3); max-width: 44ch; }
-  @media (max-width: 860px) { .fases-grelha { grid-template-columns: 1fr; } }
-
-  /* Quem acompanha */
-  .quem-seccao { background: var(--creme-2); }
-  .quem-grelha { margin-top: var(--s-8); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--s-7); align-items: start; }
-  .pessoa figure { overflow: hidden; border-radius: 2px; }
-  .pessoa img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .pessoa .nome { margin-top: var(--s-6); font-family: var(--mao); font-size-adjust: none; font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); line-height: 1.5; padding-block: .1em .2em; color: var(--ouro-texto); }
-  .pessoa .papel { margin-top: var(--s-4); }
-  .pessoa .bio { margin-top: var(--s-4); max-width: 42ch; }
-  .pessoa ul { margin-top: var(--s-5); border-top: 1px solid var(--areia); font-size: .975rem; color: var(--castanho); max-width: 30rem; }
-  .pessoa li { padding-block: var(--s-2); border-bottom: 1px solid var(--areia); }
-  @media (max-width: 860px) { .quem-grelha { grid-template-columns: 1fr; } .pessoa figure { max-width: 26rem; } }
-
-  /* Para quem é */
-  .paraquem-grelha { margin-top: var(--s-7); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7) var(--s-8); }
-  .paraquem h3 { font-size: var(--t-h3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--fio); }
-  .paraquem li { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s-2); padding-block: var(--s-4); border-bottom: 1px solid var(--areia); max-width: 46ch; }
-  .paraquem li svg { margin-top: .25rem; }
-  .nota { margin-top: var(--s-7); max-width: 62ch; font-size: var(--t-lead); line-height: 1.5; color: var(--castanho); }
-  @media (max-width: 760px) { .paraquem-grelha { grid-template-columns: 1fr; } }
-
-  /* Valor: um só cartão, porque aqui a elevação diz alguma coisa */
-  .valor { background: var(--branco); }
-  .valor-grelha { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s-7) var(--s-9); align-items: center; }
-  .valor-grelha > div:first-child p { margin-top: var(--s-5); max-width: 34ch; font-size: var(--t-lead); line-height: 1.5; }
-  .valor-foto { margin-top: var(--s-7); overflow: hidden; border-radius: 2px; }
-  .valor-foto img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-  .cartao { padding: clamp(var(--s-6), 4vw, var(--s-8)); border-radius: var(--r-painel); background: var(--creme); border: 1px solid var(--areia); box-shadow: var(--sombra); }
-  .cartao .topo-cartao { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
-  .preco { margin-top: var(--s-4); font-size: clamp(4.4rem, 3rem + 5vw, 7rem); line-height: .9; letter-spacing: -.045em; color: var(--castanho); }
-  .preco-alt { margin-top: var(--s-3); font-size: var(--t-lead); }
-  .preco-nota { margin-top: var(--s-1); font-size: .95rem; color: var(--castanho); }
-  .cartao ul { margin-top: var(--s-6); border-top: 1px solid var(--areia); }
-  .cartao li { display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s-2); padding-block: var(--s-3); border-bottom: 1px solid var(--areia); font-size: 1rem; }
-  .cartao li svg { margin-top: .25rem; color: var(--castanho); }
-  .cartao .botao { margin-top: var(--s-6); width: 100%; }
-  .aviso-legal { margin-top: var(--s-4); font-size: .9rem; color: var(--castanho); }
-  @media (max-width: 860px) { .valor-grelha { grid-template-columns: 1fr; } }
-
-  /* Perguntas */
-  .faq-grelha { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s-7) var(--s-9); }
-  .faq { border-top: 1px solid var(--areia); }
-  .faq details { border-bottom: 1px solid var(--areia); }
-  .faq summary { display: flex; justify-content: space-between; gap: var(--s-5); padding-block: var(--s-5); cursor: pointer; list-style: none;
-                 font-size: 1.2rem; color: var(--castanho); }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; flex-shrink: 0; font-size: 1.6rem; line-height: 1; color: var(--acento); }
-  .faq details[open] summary::after { transform: rotate(45deg); }
-  .faq details p { padding-bottom: var(--s-5); max-width: 58ch; }
-  @media (max-width: 860px) { .faq-grelha { grid-template-columns: 1fr; } }
-
-  /* Lista de espera */
-  .lista { position: relative; overflow: hidden; background: var(--areia); color: var(--tinta); }
-  .lista h2 { color: var(--castanho); max-width: 11ch; }
-  .lista-grelha { position: relative; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s-7) var(--s-9); align-items: start; }
-  .lista-grelha > div > p { margin-top: var(--s-5); max-width: 38ch; font-size: var(--t-lead); line-height: 1.5; }
-  .passos { margin-top: var(--s-6); counter-reset: passo; max-width: 30rem; }
-  .passos li { counter-increment: passo; display: grid; grid-template-columns: 2.25rem 1fr; padding-block: var(--s-3);
-               border-top: 1px solid rgba(121, 92, 71, .22); }
-  .passos li::before { content: counter(passo); font-variant-numeric: tabular-nums; color: var(--castanho); }
-
-  /* O símbolo em aguarela, tal como está, muito suave: só aqui e no caminho */
-  .aguarela { position: absolute; pointer-events: none; user-select: none; }
-  .lista .aguarela { width: min(46rem, 70vw); right: -12rem; bottom: -8rem; opacity: .45; }
-  .fases .aguarela { position: static; display: block; margin-top: var(--s-8); width: min(22rem, 100%); opacity: .55; }
-  @media (max-width: 860px) { .fases .aguarela { display: none; } }
-
-  form { padding: clamp(var(--s-6), 4vw, var(--s-8)); border-radius: var(--r-painel); background: var(--creme); color: var(--tinta); box-shadow: var(--sombra); }
-  form .titulo { font-size: var(--t-h3); color: var(--castanho); line-height: 1.2; }
-  .campo { margin-top: var(--s-5); display: grid; gap: var(--s-2); }
-  .campo label { font-size: .95rem; color: var(--castanho); }
-  .opcional { color: var(--castanho); opacity: .85; font-size: .875rem; }
-  .campo input { min-height: 3.25rem; padding: 0 var(--s-4); border: 1px solid var(--fio); border-radius: var(--r-controlo); background: var(--branco);
-                 font: inherit; color: var(--tinta); transition: border-color .2s; }
-  .campo input:focus-visible { outline: 2px solid var(--acento); outline-offset: 0; border-color: var(--acento); }
-  .campo input[aria-invalid="true"] { border-color: #A33A2A; }
-  .erro { font-size: .9rem; color: #9A3324; }
-  .erro:empty { display: none; }
-  .consentimento { margin-top: var(--s-5); display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--s-3); font-size: .925rem; line-height: 1.45; color: var(--castanho); }
-  .consentimento input { width: 1.1rem; height: 1.1rem; margin: .15rem 0 0; accent-color: var(--castanho); }
-  form .botao { margin-top: var(--s-6); width: 100%; }
-  form .botao[aria-busy="true"] { opacity: .7; pointer-events: none; }
-  .estado { margin-top: var(--s-4); font-size: .95rem; }
-  .estado:empty { display: none; }
-  .feito { text-align: left; }
-  .feito[hidden] { display: none; }
-  .feito .mao { font-size: 3rem; line-height: 1.6; }
-  .feito p { margin-top: var(--s-3); }
-  @media (max-width: 860px) { .lista-grelha { grid-template-columns: 1fr; } }
-
-  /* Rodapé */
-  .rodape { padding-block: var(--s-8) var(--s-6); }
-  .rodape-grelha { display: grid; grid-template-columns: minmax(0, 5fr) repeat(2, minmax(0, 3fr)); gap: var(--s-6); }
-  .rodape img { width: 13rem; }
-  .rodape ul { margin-top: var(--s-2); display: grid; gap: 0; }
-  .rodape a { display: inline-flex; align-items: center; min-height: 44px; color: var(--castanho); text-decoration: none; }
-  .rodape a:hover { color: var(--tinta); text-decoration: underline; text-underline-offset: .3em; }
-  .rodape .fim { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--areia); font-size: var(--t-peq); color: var(--castanho); }
-  @media (max-width: 760px) { .rodape-grelha { grid-template-columns: 1fr 1fr; } .rodape-grelha > div:first-child { grid-column: 1 / -1; } }
-
-  /* Movimento: uma só entrada ao abrir, e respostas rápidas ao toque.
-     Só para quem não pediu movimento reduzido. Nada se mexe sozinho. */
-  @keyframes subir { from { transform: translateY(105%); } to { transform: none; } }
-  @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-  @keyframes surgir { from { opacity: 0; } to { opacity: 1; } }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .botao { transition: background-color .2s var(--sair), transform .2s var(--sair); }
-    .botao:active { transform: scale(.98); }
-    .botao svg { transition: transform .2s var(--sair); }
-    .botao:hover svg { transform: translateX(4px); }
-    .faq summary::after { transition: transform .2s var(--sair); }
-
-    .abertura h1 .linha > span { animation: subir .8s var(--sair) both; animation-delay: calc(var(--i) * 80ms + 100ms); }
-    .entra { animation: aparecer .6s var(--sair) both; animation-delay: calc(var(--i) * 80ms + 300ms); }
-    .colagem .principal { animation: surgir .8s var(--sair) .2s both; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equilibra — Nutrição, Psicologia e Movimento</title>
+  <meta name="description" content="Três meses online com Lisa&nbsp;Bompastor e Sara&nbsp;Lucas para cuidares da tua relação com a comida e com o corpo. De 10 de fevereiro a 10 de maio de 2027.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fcfaf5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="Equilibra — Uma nova relação com o teu corpo">
+  <meta property="og:description" content="Nutrição, Psicologia e Movimento. Um programa online de três meses com Lisa Bompastor e Sara Lucas.">
+  <meta property="og:image" content="https://pedalexsilva.github.io/equilibra-site/img/marca/og.jpg">
+  <meta property="og:url" content="https://pedalexsilva.github.io/equilibra-site/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="img/marca/favicon.png">
+  <link rel="preload" href="fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/cormorant-500i.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/gidole.woff2" as="font" type="font/woff2" crossorigin>
+  <noscript><style>.toggle{visibility:hidden}.gallery .portraits img:not(.current){display:none}</style></noscript>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
+<body id="inicio">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+      <symbol id="diag" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="date" viewBox="0 0 40 40">
+        <rect x="4" y="7" width="32" height="29" rx="4"/><path d="M12 3v8M28 3v8M4 16h32M12 22h1m6 0h1m6 0h1M12 29h1m6 0h1m6 0h1"/>
+      </symbol>
+      <symbol id="laptop" viewBox="0 0 40 40">
+        <rect x="5" y="7" width="30" height="21" rx="2.6"/><path d="M5 28 2 32q0 2 3 2h30q3 0 3-2l-3-4M17 31h6M16.5 13.4v8.4l7.4-4.2Z"/>
+      </symbol>
+      <symbol id="group" viewBox="0 0 40 40">
+        <circle cx="20" cy="12" r="5.6"/><path d="M9 33v-2a11 11 0 0 1 22 0v2M30 7a5.3 5.3 0 0 1 0 10.6m-20 0A5.3 5.3 0 0 1 10 7m-2 14a9 9 0 0 0-6 9v1m30-10a9 9 0 0 1 6 9v1"/>
+      </symbol>
+      <symbol id="heart" viewBox="0 0 40 40">
+        <path d="M20 34C17 31 4 22 4 14a8.6 8.6 0 0 1 16-4.5A8.6 8.6 0 0 1 36 14c0 8-13 17-16 20Z"/>
+        <path d="M14 19h4l2-4 2.5 8 2-4H28"/>
+      </symbol>
+      <clipPath id="arc" clipPathUnits="objectBoundingBox">
+        <path d="M.285 0C.12 .115 .025 .355 .09 .588S.26 .88 .125 1H1V0Z"/>
+      </clipPath>
+    </defs>
+  </svg>
 
-<body>
-  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
-  <header class="topo" id="topo">
-    <div class="contentor">
-      <a href="#" aria-label="Equilibra, início"><img src="img/marca/logo-horizontal.png" alt="Equilibra · Nutrição, Psicologia, Movimento · com Lisa Bompastor e Sara Lucas" width="562" height="138"></a>
-      <nav aria-label="Principal" id="menu">
-        <a href="#metodo">O método</a>
-        <a href="#inclui">O que inclui</a>
-        <a href="#quem">Quem acompanha</a>
-        <a href="#valor">Valor</a>
-        <a href="#perguntas">Perguntas</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a href="#inicio" class="brand" aria-label="Equilibra, início">
+        <img src="img/marca/logo-horizontal.png" width="562" height="138" alt="Equilibra · Nutrição, Psicologia, Movimento · com Lisa Bompastor e Sara Lucas">
+      </a>
+      <button class="toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu de navegação">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" aria-label="Principal">
+        <a href="#metodo">O programa</a>
+        <a href="#quem">A equipa</a>
+        <a href="#calendario">Calendário</a>
+        <a href="#valor">Investimento</a>
+        <a href="#perguntas">Dúvidas</a>
       </nav>
-      <div class="topo-accoes">
-        <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <span>Menu</span>
-        </button>
-        <a href="#lista" class="botao">Entrar na lista</a>
-      </div>
+      <a href="#lista" class="button header-cta">Lista de espera <svg aria-hidden="true"><use href="#diag"/></svg></a>
     </div>
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <!-- Abertura -->
-    <section class="abertura">
-      <div class="contentor abertura-grelha">
-        <div>
-          <p class="rotulo entra" style="--i:0"><span>Programa online de três meses <span aria-hidden="true">·</span> Começa a 10 fev 2027</span></p>
-          <h1>
-            <span class="linha"><span style="--i:0">Perder peso</span></span>
-            <span class="linha"><span style="--i:1">sem lutar</span></span>
-            <span class="linha"><span style="--i:2"><em>contra ti</em></span></span>
-          </h1>
-          <p class="lead entra" style="--i:3">Uma psicoterapeuta e uma nutricionista, lado a lado, durante três meses. Para mudares o que comes e perceberes porque comes, e manteres o que conquistas.</p>
-          <div class="accoes entra" style="--i:4">
-            <a href="#lista" class="botao">Entrar na lista de espera
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            </a>
-            <a href="#metodo" class="ligacao ligacao-toque">Como funciona</a>
-          </div>
-
-          <div class="confianca entra" style="--i:5">
-            <div class="caras">
-              <img src="img/rosto-lisa.webp" alt="" width="192" height="192">
-              <img src="img/rosto-sara.webp" alt="" width="192" height="192">
-            </div>
-            <p><strong>Lisa Bompastor</strong>, psicoterapeuta, e <strong>Sara Lucas</strong>, nutricionista (CP 2439N) e personal trainer.</p>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap">
+        <div class="hero-text">
+          <p class="eyebrow">Nutrição <b>·</b> Psicologia <b>·</b> Movimento</p>
+          <h1 id="headline">Uma nova relação<br><em>com o teu corpo.</em></h1>
+          <p class="lead">Um programa online de três meses com Lisa&nbsp;Bompastor e Sara&nbsp;Lucas para compreenderes a tua relação com a comida e criares hábitos que cabem na tua vida.</p>
+          <div class="actions">
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfuv50DEV7VacJT4JKWCRe5i0sqmjuUhTalu-mvACW2w2DcAQ/viewform" target="_blank" rel="noopener noreferrer">Entrar na lista de espera <svg aria-hidden="true"><use href="#arrow"/></svg><span class="sr"> (abre o formulário numa nova janela)</span></a>
+            <a href="#metodo" class="link">Como funciona <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-
-        <div class="colagem">
-          <img class="principal" fetchpriority="high" src="img/duas-sofa.webp" alt="Lisa Bompastor e Sara Lucas sentadas lado a lado num sofá branco, a sorrir, com flores e fruta à frente" width="900" height="1125">
+      </div>
+      <div class="gallery" role="region" aria-label="Lisa e Sara em fotografias" aria-roledescription="galeria">
+        <div class="paint"></div>
+        <div class="portraits">
+          <img class="current" src="img/lisa-sara.webp" srcset="img/lisa-sara-sm.webp 960w, img/lisa-sara.webp 1772w" sizes="(max-width: 760px) 100vw, 65vw" width="1772" height="1181" alt="Lisa Bompastor e Sara Lucas a sorrir, sentadas lado a lado no sofá" fetchpriority="high">
+          <img src="img/encontro.webp" width="1772" height="1181" alt="Lisa e Sara conversam, sentadas num tapete de juta" loading="lazy" aria-hidden="true">
+          <img src="img/lisa-sara-flores.webp" width="1772" height="1181" alt="Sara e Lisa no sofá, junto de um ramo de flores" loading="lazy" aria-hidden="true">
+        </div>
+        <svg class="ribbon" viewBox="0 0 850 680" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="metal" x1="0" x2="0.5" y1="0" y2="1">
+              <stop stop-color="#ae7d33"/><stop offset=".23" stop-color="#e1be77"/><stop offset=".5" stop-color="#b18836"/><stop offset=".75" stop-color="#ffe2a0"/><stop offset="1" stop-color="#b6873f"/>
+            </linearGradient>
+          </defs>
+          <path d="M260-28C-46 105 27 443 207 603S497 669 500 733" stroke="url(#metal)" vector-effect="non-scaling-stroke" stroke-width="1.25"/>
+        </svg>
+        <div class="gallery-tools" hidden>
+          <button type="button" aria-label="Fotografia anterior"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <div class="counter" aria-live="polite" aria-atomic="true"><span class="sr">Fotografia </span><span class="number">01</span><i></i><span class="sr">de</span>03</div>
+          <button type="button" aria-label="Fotografia seguinte"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
       </div>
     </section>
 
-    <!-- Faixa -->
-    <div class="faixa">
-      <ul class="contentor"><li>Psicologia</li><li>Nutrição</li><li>Movimento</li><li>Sem dietas iguais para todos</li><li>Grupo de 8 a 14 pessoas</li><li>Online, em direto</li><li>Três meses</li></ul>
+    <div class="facts">
+      <ul class="wrap">
+        <li><svg aria-hidden="true"><use href="#date"/></svg><div><strong>1.ª edição</strong><span>10 fev a 10 mai 2027</span></div></li>
+        <li><svg aria-hidden="true"><use href="#laptop"/></svg><div><strong>100% online</strong><span>Treinos com gravação</span></div></li>
+        <li><svg aria-hidden="true"><use href="#group"/></svg><div><strong>Grupo pequeno</strong><span>8 a 14 participantes</span></div></li>
+        <li><svg aria-hidden="true"><use href="#heart"/></svg><div><strong>Apoio individual</strong><span>6 sessões personalizadas</span></div></li>
+      </ul>
     </div>
-
-    <!-- Porque é diferente -->
-    <section class="seccao" aria-labelledby="t-diferente">
-      <div class="contentor diferente-grelha">
+    <section class="section" id="metodo" aria-labelledby="programa">
+      <div class="wrap split method">
+        <figure class="method-art">
+          <img class="current" src="img/caderno.webp" alt="Um caderno e um cartão do Equilibra junto de flores e folhas de eucalipto" width="1772" height="1181" loading="lazy">
+          <img src="img/duas-conversa.webp" alt="Lisa e Sara conversam frente a frente" width="1400" height="934" loading="lazy" aria-hidden="true">
+          <img src="img/danca.webp" alt="Lisa num movimento de dança" width="960" height="1280" loading="lazy" aria-hidden="true">
+        </figure>
         <div>
-          <p class="rotulo revela">Porque é que desta vez é diferente</p>
-          <h2 id="t-diferente" class="revela" style="--i:1; margin-top: var(--s-4)">As dietas tratam do prato. Nós tratamos de ti</h2>
-          <p class="revela" style="--i:2">Se já perdeste peso e o voltaste a ganhar, o problema não foi a tua força de vontade. Foi faltar o resto.</p>
+          <p class="eyebrow">O programa</p>
+          <h2 id="programa">O que comes, o que sentes <em>e como te moves.</em></h2>
+          <p>O que muda na tua alimentação quando dormes mal? E quando chegas ao fim do dia sem tempo para ti? No Equilibra, partimos de situações como estas para perceber contigo o que podes mudar.</p>
+          <div class="areas">
+            <details name="area" open>
+              <summary><span aria-hidden="true">01</span> Nutrição</summary>
+              <p>Como te sentes entre refeições? Com a Sara, aprendes a reconhecer os sinais de fome e saciedade e a organizar as refeições de forma a cuidar da tua saúde metabólica.</p>
+            </details>
+            <details name="area">
+              <summary><span aria-hidden="true">02</span> Psicologia</summary>
+              <p>Com a Lisa, exploras a relação entre as emoções, a comida e a imagem que tens do teu corpo. Aprendes a reconhecer padrões e a encontrar outras formas de responder ao que sentes.</p>
+            </details>
+            <details name="area">
+              <summary><span aria-hidden="true">03</span> Movimento</summary>
+              <p>A Sara orienta dois treinos por semana. Nas sessões de psicologia, a Lisa traz também o olhar da Dança Movimento Psicoterapia para te ajudar a reconhecer os sinais do corpo e a respeitar o teu ritmo.</p>
+            </details>
+          </div>
         </div>
-        <ol class="linhas">
-          <li class="revela"><h3>A dieta acaba. O hábito volta</h3><p>Em vez de um plano para seguires à risca, constróis hábitos durante três meses, com acompanhamento todas as semanas.</p></li>
-          <li class="revela"><h3>A fome nem sempre é fome</h3><p>Com a Lisa, trabalhas as emoções e os padrões que te levam a comer quando não tens fome.</p></li>
-          <li class="revela"><h3>O corpo não é o inimigo</h3><p>Dois treinos por semana com a Sara, de 60 minutos, em direto e gravados.</p></li>
-          <li class="revela"><h3>Sem apoio, é sempre mais difícil</h3><p>Fazes o caminho com um grupo pequeno, que se encontra todas as quintas-feiras, e com um espaço privado para pedires ajuda.</p></li>
-        </ol>
       </div>
     </section>
 
-    <!-- Método -->
-    <section class="seccao metodo" id="metodo" aria-labelledby="t-metodo">
-      <div class="contentor">
-        <div class="metodo-topo">
-          <div>
-            <p class="rotulo revela">O método</p>
-            <h2 id="t-metodo" class="revela" style="--i:1; margin-top: var(--s-4)">Três áreas que trabalham juntas, semana a semana</h2>
-          </div>
-          <p class="revela" style="--i:2">Perder peso de forma consciente é perceber o que sentes, o que comes e o que o teu corpo te pede. Por isso juntámos as três.</p>
+    <section class="section included" id="inclui" aria-labelledby="inclui-titulo">
+      <div class="wrap">
+        <div class="centre">
+          <p class="eyebrow">O que inclui</p>
+          <h2 id="inclui-titulo">Três meses <em>contigo.</em></h2>
         </div>
-
-        <div class="zz">
+        <div class="figures">
           <article>
-            <figure class="revela"><img src="img/duas-conversa.webp" alt="Lisa e Sara sentadas num tapete de juta, viradas uma para a outra, a conversar" width="1400" height="933" loading="lazy" style="object-position: 50% 70%"></figure>
-            <div class="revela" style="--i:1">
-              <p class="mao">com a Lisa</p>
-              <h3>Psicologia</h3>
-              <p>A relação com a comida e com o corpo, as emoções que pedem comida e a motivação para mudar, com espaço para perceberes de onde vêm os teus padrões.</p>
-              <ul><li>3 sessões individuais de psicologia</li><li>Encontros de grupo sobre emoções, padrões e autocuidado</li></ul>
-            </div>
-          </article>
-          <article>
-            <figure class="revela"><img src="img/materiais.webp" alt="Um caderno cor de areia com uma caneta e um cartão do Equilibra numa mesa de madeira, entre folhas de eucalipto" width="900" height="1125" loading="lazy"></figure>
-            <div class="revela" style="--i:1">
-              <p class="mao">com a Sara</p>
-              <h3>Nutrição</h3>
-              <p>Hábitos alimentares, metabolismo e estratégias à tua medida. Aprendes a comer de uma forma que caiba na tua vida, e não só durante três meses.</p>
-              <ul><li>3 consultas individuais de nutrição</li><li>Planos e materiais à tua medida</li></ul>
-            </div>
+            <span class="big">6</span><h3>sessões individuais</h3>
+            <p>Três consultas de nutrição com a Sara e três sessões de psicologia com a Lisa. Um espaço só teu para falar do que precisas e ajustar o teu plano.</p>
           </article>
           <article>
-            <figure class="revela"><img src="img/movimento-bracos.webp" alt="Mulher de braços erguidos num movimento lento, numa sala clara" width="1200" height="978" loading="lazy" style="object-position: 50% 25%"></figure>
-            <div class="revela" style="--i:1">
-              <p class="mao">com a Lisa</p>
-              <h3>Movimento</h3>
-              <p>A Lisa traz o corpo e o movimento para o trabalho psicológico, a partir da Dança Movimento Terapia, em que é especializada.</p>
-            </div>
+            <span class="big">24</span><h3>treinos previstos</h3>
+            <p>Dois treinos de 60 minutos por semana, em direto com a Sara. Se o horário não te der jeito, podes seguir a gravação ao teu ritmo.</p>
+          </article>
+          <article>
+            <span class="big">12</span><h3>encontros de grupo</h3>
+            <p>Às quintas-feiras, às 21h, encontramo-nos durante 45 minutos para explorar um tema e partilhar experiências num grupo de 8 a 14 pessoas.</p>
+            <a href="#calendario" class="link">Ver datas e temas <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </article>
+        </div>
+        <div class="support">
+          <h3>Entre sessões</h3>
+          <p>Na plataforma privada tens os questionários iniciais, o teu relatório, planos, exercícios, gravações dos treinos e registos de evolução. Também tens um espaço para esclarecer dúvidas e partilhar o que vais descobrindo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="quem" aria-labelledby="equipa-titulo">
+      <div class="wrap">
+        <div class="centre">
+          <p class="eyebrow">A equipa</p>
+          <h2 id="equipa-titulo">Quem te <em>acompanha</em></h2>
+        </div>
+        <div class="people">
+          <article>
+            <img src="img/lisa-retrato.webp" alt="Lisa Bompastor" width="900" height="1125" loading="lazy">
+            <h3>Lisa Bompastor</h3>
+            <p class="role">Psicologia e movimento</p>
+            <p>Psicoterapeuta com mestrado em Dança Movimento Psicoterapia. Acompanha-te na descoberta do que sentes, de como o corpo o expressa e da forma como isso influencia as tuas escolhas alimentares.</p>
+            <details>
+              <summary>Percurso da Lisa</summary>
+              <p>Licenciada em Psicologia, com especialização em Psicoterapias Expressivas, fez o mestrado em Barcelona. Trabalha em sessões individuais e de grupo no Porto, em Lisboa e em Barcelona. Desde 2005, orienta cursos e workshops de Dança Movimento Terapia.</p>
+              <a class="link" href="https://www.lisabompastor.com" target="_blank" rel="noopener noreferrer">Site da Lisa <svg aria-hidden="true"><use href="#diag"/></svg></a>
+            </details>
+          </article>
+          <article>
+            <img src="img/sara-chao.webp" alt="Sara Lucas" width="900" height="1125" loading="lazy">
+            <h3>Sara Lucas</h3>
+            <p class="role">Nutrição e treino</p>
+            <p>Nutricionista e personal trainer. Ajuda-te a perceber como a alimentação, a digestão e o movimento influenciam a tua energia. Contigo, adapta as refeições à tua rotina e orienta os treinos semanais.</p>
+            <details>
+              <summary>Percurso da Sara</summary>
+              <p>Licenciada pela Universidade do Porto em 2013, começou por trabalhar em nutrição pediátrica e dedica-se hoje à nutrição funcional e integrativa. É nutricionista com a cédula profissional 2439N.</p>
+            </details>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- O que inclui -->
-    <section class="seccao inclui" id="inclui" aria-labelledby="t-inclui">
-      <div class="contentor">
-        <div class="inclui-topo">
-          <div>
-            <p class="rotulo revela">O que inclui</p>
-            <h2 id="t-inclui" class="revela" style="--i:1; margin-top: var(--s-4)">Três meses em que nunca estás sozinha nem sozinho</h2>
-          </div>
-          <p class="revela" style="--i:2">Tudo é online. Os treinos ficam gravados, e os horários dos treinos e das sessões individuais são definidos durante o acompanhamento.</p>
-        </div>
-
-        <div class="bento">
-          <article class="tile tile-a revela">
-            <p class="num">12</p>
-            <h3>encontros de grupo, à quinta-feira, às 21h</h3>
-            <p>45 minutos para aprender, refletir e partilhar. Cada semana com um tema.</p>
-            <div class="carrossel"><ol id="carrossel"></ol></div>
-          </article>
-          <article class="tile revela" style="--i:1">
-            <p class="num">24</p>
-            <h3>treinos previstos com a Sara</h3>
-            <p>Dois por semana, 60 minutos, em direto e gravados.</p>
-            <div class="semanas" id="semanas" aria-hidden="true"></div>
-          </article>
-          <article class="tile revela" style="--i:2">
-            <p class="num">6</p>
-            <h3>sessões só tuas</h3>
-            <div class="duas">
-              <div><img src="img/rosto-lisa.webp" alt="" width="192" height="192" loading="lazy"><span>3 de psicologia com a Lisa</span></div>
-              <div><img src="img/rosto-sara.webp" alt="" width="192" height="192" loading="lazy"><span>3 de nutrição com a Sara</span></div>
-            </div>
-          </article>
-          <article class="tile tile-d revela" style="--i:1">
-            <h3>Plataforma e espaço privado</h3>
-            <p>Tudo num só sítio, e alguém do outro lado durante os três meses.</p>
-            <ul class="fichas">
-              <li>Questionário inicial</li><li>Relatório inicial</li><li>Planos à tua medida</li>
-              <li>Gravações</li><li>Desafios</li><li>Check-ins</li>
-            </ul>
-          </article>
-          <figure class="tile tile-f revela">
-            <img src="img/grupo-circulo.webp" alt="Um grupo de mulheres em círculo, abraçadas e a sorrir, numa sala de movimento" width="1200" height="576" loading="lazy">
-          </figure>
-          <article class="tile revela" style="--i:1">
-            <p class="num">14</p>
-            <h3>lugares, no máximo</h3>
-            <p>Um grupo pequeno, de 8 a 14 pessoas, para que cada uma tenha espaço.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Fases -->
-    <section class="seccao fases" aria-labelledby="t-fases">
-      <div class="contentor fases-grelha">
+    <section class="section calendar" id="calendario" aria-labelledby="calendario-titulo">
+      <div class="wrap split">
         <div>
-          <p class="rotulo revela">O caminho</p>
-          <h2 id="t-fases" class="revela" style="--i:1; margin-top: var(--s-4)">Um mês para cada passo</h2>
-          <p class="revela" style="--i:2">De 10 de fevereiro a 10 de maio de 2027. Começamos juntas e juntos, e acabamos com autonomia.</p>
-          <img class="aguarela" src="img/aguarela.webp" alt="" width="860" height="379" loading="lazy">
+          <p class="eyebrow">Calendário · 2027</p>
+          <h2 id="calendario-titulo"><span>À quinta-feira,</span> <em>às 21h.</em></h2>
+          <p>São 12 encontros online de 45 minutos. No primeiro e no último, estamos as duas contigo. Nos restantes, alternamos entre os temas de nutrição e de psicologia.</p>
+          <a class="link download" href="equilibra-2027.ics" download>Guardar os 12 encontros <svg aria-hidden="true"><use href="#download"/></svg></a>
+          <p class="muted">Ficheiro de calendário (.ics) · Hora de Portugal continental</p>
         </div>
-        <ol class="percurso">
-          <li class="revela"><p class="mao">primeira fase</p><h3>Conhecer e compreender</h3><p>Explorar hábitos, alimentação, emoções e aquilo de que precisas neste momento. Começa com questionários e um relatório inicial.</p></li>
-          <li class="revela"><p class="mao">segunda fase</p><h3>Experimentar e transformar</h3><p>Pôr estratégias à prova, trabalhar a motivação e construir rotinas novas, com o grupo ao lado.</p></li>
-          <li class="revela"><p class="mao">terceira fase</p><h3>Integrar e sustentar</h3><p>Consolidar o que mudou e ganhar autonomia para continuar, mesmo depois de o programa acabar.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Quem acompanha -->
-    <section class="seccao quem-seccao" id="quem" aria-labelledby="t-quem">
-      <div class="contentor">
-        <p class="rotulo revela">Quem acompanha</p>
-        <h2 id="t-quem" class="revela" style="--i:1; margin-top: var(--s-4); max-width: 17ch">Uma psicoterapeuta e uma nutricionista, no mesmo programa</h2>
-
-        <div class="quem-grelha">
-          <article class="pessoa revela">
-            <figure><img src="img/lisa-retrato.webp" alt="Lisa Bompastor sentada num tapete de juta, junto a uma planta, a olhar para a câmara" width="900" height="1125" loading="lazy"></figure>
-            <p class="nome">Lisa Bompastor</p>
-            <p class="rotulo papel">Psicologia e movimento</p>
-            <p class="bio">Psicoterapeuta, especializada em Dança Movimento Terapia. Acompanha pessoas de várias idades, em individual e em grupo, no Porto, em Lisboa e em Barcelona.</p>
-            <ul>
-              <!-- POR CONFIRMAR: acrescentar a cédula da OPP da Lisa. -->
-              <li>Licenciada em Psicologia, com especialização em Psicoterapias Expressivas</li>
-              <li>Mestrado em Dança Movimento Terapia, em Barcelona</li>
-              <li>Dá cursos e workshops de Dança Movimento Terapia desde 2005</li>
-            </ul>
-          </article>
-          <article class="pessoa revela" style="--i:1">
-            <figure><img src="img/sara-chao.webp" alt="Sara Lucas sentada no chão, em frente a um sofá branco, a olhar para a câmara" width="900" height="1125" loading="lazy"></figure>
-            <p class="nome">Sara Lucas</p>
-            <p class="rotulo papel">Nutrição e treino</p>
-            <p class="bio">Nutricionista e personal trainer. Começou na nutrição pediátrica e dedica-se hoje à nutrição funcional e integrativa, como caminho para uma saúde plena e para o cuidado de si.</p>
-            <ul><li>Nutricionista com cédula profissional 2439N</li><li>Licenciada pela Universidade do Porto, em 2013</li><li>Orienta os 24 treinos previstos no programa</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Para quem é -->
-    <section class="seccao paraquem" aria-labelledby="t-paraquem">
-      <div class="contentor">
-        <p class="rotulo revela">Antes de te candidatares</p>
-        <h2 id="t-paraquem" class="revela" style="--i:1; margin-top: var(--s-4); max-width: 15ch">Será que é para ti?</h2>
-        <div class="paraquem-grelha">
-          <div class="revela">
-            <h3>É para ti se</h3>
-            <ul>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E7240" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Queres perder peso sem voltar a fazer dieta atrás de dieta.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E7240" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Queres perceber porque comes como comes, e não só o que comer.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E7240" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Estás disponível para três meses de trabalho, ao teu ritmo mas com constância.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E7240" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Gostas da ideia de fazer este caminho com um grupo pequeno.</li>
-            </ul>
+        <div class="agenda">
+          <div class="filters" role="group" aria-label="Filtrar encontros por mês" hidden>
+            <button type="button" aria-pressed="true" data-month="02">Fevereiro</button>
+            <button type="button" aria-pressed="false" data-month="03">Março</button>
+            <button type="button" aria-pressed="false" data-month="04">Abril</button>
+            <button type="button" aria-pressed="false" data-month="05">Maio</button>
           </div>
-          <div class="revela" style="--i:1">
-            <h3>Não é para ti se</h3>
-            <ul>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A85B3B" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Procuras perder muito peso em pouco tempo.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A85B3B" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Queres um plano igual para todos, sem olhar para as emoções.</li>
-              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A85B3B" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Não consegues reservar tempo para os treinos e os encontros.</li>
-            </ul>
+          <div class="schedule" aria-live="polite">
+            <section data-events="02" aria-label="Fevereiro">
+              <h3>Conhecer e compreender</h3>
+              <p>Explorar a tua história, os teus hábitos e aquilo de que precisas neste momento.</p>
+              <ul>
+                <li><time datetime="2027-02-11">11 fev</time><span>Abertura</span><small>Lisa e Sara</small></li>
+                <li><time datetime="2027-02-18">18 fev</time><span>Saúde metabólica e alimentação</span><small>Sara</small></li>
+                <li><time datetime="2027-02-25">25 fev</time><span>Emoções e relação com a comida</span><small>Lisa</small></li>
+              </ul>
+            </section>
+            <section data-events="03" aria-label="Março">
+              <h3>Experimentar e transformar</h3>
+              <p>Experimentar novas rotinas, perceber o que resulta e ajustar o que for preciso.</p>
+              <ul>
+                <li><time datetime="2027-03-04">4 mar</time><span>Hábitos alimentares</span><small>Sara</small></li>
+                <li><time datetime="2027-03-11">11 mar</time><span>Padrões e comportamentos</span><small>Lisa</small></li>
+                <li><time datetime="2027-03-18">18 mar</time><span>Bem-estar digestivo e inchaço</span><small>Sara</small></li>
+                <li class="pause"><time datetime="2027-03-25">25 mar</time><span>Pausa nos encontros de grupo</span></li>
+              </ul>
+            </section>
+            <section data-events="04" aria-label="Abril">
+              <h3>Integrar e sustentar</h3>
+              <p>Perceber o que te ajuda a manter os novos hábitos, mesmo nas semanas difíceis.</p>
+              <ul>
+                <li><time datetime="2027-04-01">1 abr</time><span>Motivação e mudança</span><small>Lisa</small></li>
+                <li><time datetime="2027-04-08">8 abr</time><span>Nutrição e energia</span><small>Sara</small></li>
+                <li><time datetime="2027-04-15">15 abr</time><span>Relação com o corpo e autocuidado</span><small>Lisa</small></li>
+                <li><time datetime="2027-04-22">22 abr</time><span>Autonomia alimentar</span><small>Sara</small></li>
+                <li><time datetime="2027-04-29">29 abr</time><span>Sustentar novos hábitos</span><small>Lisa</small></li>
+              </ul>
+            </section>
+            <section data-events="05" aria-label="Maio">
+              <h3>Encerramento</h3>
+              <p>Fazer o balanço e preparar a continuidade depois de 10 de maio, quando termina o programa.</p>
+              <ul>
+                <li><time datetime="2027-05-06">6 mai</time><span>Integração e encerramento</span><small>Lisa e Sara</small></li>
+              </ul>
+            </section>
           </div>
         </div>
-        <p class="nota revela">Por isso há uma avaliação de adequação antes de confirmarmos o teu lugar: uma conversa para percebermos contigo se este é o programa de que precisas agora. Se não for, dizemos-te com franqueza.</p>
       </div>
     </section>
 
-    <!-- Valor -->
-    <section class="seccao valor" id="valor" aria-labelledby="t-valor">
-      <div class="contentor valor-grelha">
+    <section class="section value" id="valor" aria-labelledby="preco-titulo">
+      <div class="wrap split">
+        <img src="img/duas-tapete.webp" width="1400" height="934" loading="lazy" alt="Lisa e Sara sentadas no chão a sorrir uma para a outra">
         <div>
-          <p class="rotulo revela">Valor</p>
-          <h2 id="t-valor" class="revela" style="--i:1; margin-top: var(--s-4)">Três meses de acompanhamento, num só valor</h2>
-          <p class="revela" style="--i:2">Condições da 1.ª edição, de 10 de fevereiro a 10 de maio de 2027.</p>
-          <figure class="valor-foto"><img src="img/duas-tapete.webp" alt="Lisa e Sara sentadas num tapete de juta, a sorrir uma para a outra" width="1400" height="933" loading="lazy"></figure>
-        </div>
-        <div class="cartao revela" style="--i:1">
-          <div class="topo-cartao"><p class="rotulo">Programa completo · 1.ª edição</p></div>
-          <p class="preco">480 €</p>
-          <p class="preco-alt">ou 3 prestações de 175 €</p>
-          <p class="preco-nota">De uma vez, são 160 € por mês. Em prestações, o total é de 525 €.</p>
-          <ul>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>6 sessões individuais: 3 de psicologia e 3 de nutrição</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>24 treinos previstos, de 60 minutos, em direto e gravados</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>12 encontros de grupo, à quinta-feira, às 21h</li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Plataforma de acompanhamento e espaço privado</li>
-          </ul>
-          <a href="#lista" class="botao">Entrar na lista de espera</a>
-          <p class="aviso-legal">A participação está sujeita a uma avaliação de adequação. Os resultados variam de pessoa para pessoa e dependem das necessidades e circunstâncias individuais.</p>
+          <p class="eyebrow">Investimento · 1.ª edição</p>
+          <h2 id="preco-titulo">O programa <em>completo</em></h2>
+          <p>De 10 de fevereiro a 10 de maio de 2027, com as seis sessões individuais, os treinos, os encontros de grupo e o acesso à plataforma.</p>
+          <div class="prices">
+            <div><span>Pagamento único</span><strong>480 €</strong></div>
+            <div><span>Em três prestações</span><strong>3 × 175 €</strong><small>525 € no total</small></div>
+          </div>
+          <a class="button" href="#lista">Quero participar <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="muted">Antes de confirmarmos o teu lugar, conversamos contigo para perceber se o Equilibra se adapta às tuas necessidades.</p>
         </div>
       </div>
     </section>
 
-    <!-- Perguntas -->
-    <section class="seccao" id="perguntas" aria-labelledby="t-perguntas">
-      <div class="contentor faq-grelha">
+    <section class="section questions" id="perguntas" aria-labelledby="faq-titulo">
+      <div class="wrap split">
         <div>
-          <p class="rotulo revela">Perguntas</p>
-          <h2 id="t-perguntas" class="revela" style="--i:1; margin-top: var(--s-4)">Perguntas frequentes</h2>
+          <p class="eyebrow">Dúvidas frequentes</p>
+          <h2 id="faq-titulo">Antes de <em>começar</em></h2>
         </div>
-        <div class="faq revela" style="--i:1">
-          <details><summary>Vou perder peso?</summary><p>O objetivo é ajudar-te a perder peso de forma consciente e a manter o que mudas, com hábitos que fazem sentido para ti. Os resultados variam de pessoa para pessoa e dependem das tuas necessidades e circunstâncias, por isso não prometemos números.</p></details>
-          <details><summary>E se não puder estar num treino?</summary><p>Os treinos ficam gravados. Podes fazê-los em direto, com a Sara, ou mais tarde, quando der jeito.</p></details>
-          <details><summary>Quando são os treinos e as sessões individuais?</summary><p>Os encontros de grupo são à quinta-feira, às 21h. Os horários dos treinos e das sessões individuais são definidos durante o acompanhamento.</p></details>
-          <details><summary>É presencial?</summary><p>Não. Tudo acontece online, por isso podes participar de onde estiveres.</p></details>
-          <details><summary>O que é a avaliação de adequação?</summary><p>É uma conversa antes de confirmarmos o teu lugar, para percebermos contigo se o Equilibra é o que precisas neste momento.</p></details>
-          <details><summary>Posso pagar em prestações?</summary><p>Sim. Podes pagar 480 € de uma vez ou 3 prestações de 175 €, num total de 525 €.</p></details>
-          <details><summary>Quando me posso candidatar?</summary><p>As candidaturas abrem em janeiro de 2027. Se entrares na lista de espera, avisamos-te no dia em que abrirem.</p></details>
+        <div class="faq">
+          <details>
+            <summary>Como sei se o Equilibra é para mim?</summary>
+            <p>Se queres compreender melhor o que comes e porquê, cuidar da saúde metabólica ou gerir o peso de forma consciente, o Equilibra pode fazer sentido para ti. É preciso reservar tempo para os treinos, as sessões individuais e a participação no grupo durante três meses.</p>
+          </details>
+          <details>
+            <summary>Preciso de querer perder peso?</summary>
+            <p>Não. Podes querer ter mais energia, cuidar da digestão ou sentir-te mais à vontade com a comida e o corpo. Se a gestão do peso fizer parte dos teus objetivos, também podemos trabalhá-la contigo. Os resultados variam de pessoa para pessoa.</p>
+          </details>
+          <details>
+            <summary>Tenho de partilhar a minha história no grupo?</summary>
+            <p>Tu decides o que queres partilhar no grupo. Podes guardar as questões mais pessoais para as consultas de nutrição e as sessões de psicologia, onde tens privacidade para falar das tuas dificuldades e dos teus objetivos.</p>
+          </details>
+          <details>
+            <summary>Quando são as sessões e os treinos?</summary>
+            <p>O programa é totalmente online. Combinamos os horários das sessões individuais e dos treinos durante o acompanhamento. Os encontros de grupo são à quinta-feira, às 21h, hora de Portugal continental.</p>
+          </details>
+          <details>
+            <summary>E se não puder estar num treino em direto?</summary>
+            <p>Os treinos com a Sara ficam gravados na plataforma. Podes fazê-los mais tarde, quando tiveres disponibilidade.</p>
+          </details>
+          <details>
+            <summary>Posso pagar em prestações?</summary>
+            <p>Sim. Podes pagar em três prestações de 175 €, num total de 525 €. Se preferires fazer um pagamento único, o valor é de 480 €.</p>
+          </details>
+          <details>
+            <summary>Quando e como me posso candidatar?</summary>
+            <p>As candidaturas abrem em janeiro de 2027. Se entrares na lista de espera, recebes as novidades por email. Depois de te candidatares, fazemos uma avaliação de adequação contigo, antes de confirmar a participação.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Lista de espera -->
-    <section class="seccao lista" id="lista" aria-labelledby="t-lista">
-      <img class="aguarela" src="img/aguarela.webp" alt="" width="860" height="379" loading="lazy">
-      <div class="contentor lista-grelha">
-        <div>
-          <p class="rotulo revela">Lista de espera</p>
-          <h2 id="t-lista" class="revela" style="--i:1; margin-top: var(--s-4)">Entra na lista de espera</h2>
-          <p class="revela" style="--i:2">São 14 lugares, no máximo. Deixa o teu email e avisamos-te no dia em que as candidaturas abrirem, em janeiro.</p>
-          <ol class="passos revela" style="--i:3">
-            <li>Entras na lista de espera, agora.</li>
-            <li>Em janeiro, candidatas-te e fazemos a avaliação de adequação.</li>
-            <li>Confirmamos o teu lugar e começamos a 10 de fevereiro.</li>
-          </ol>
-        </div>
-
-        <!-- POR LIGAR: pôr em data-endpoint o endereço do serviço de formulários (Formspree, Brevo, etc.). -->
-        <form id="aviso" class="revela" style="--i:1" data-endpoint="" novalidate>
-          <div id="form-campos">
-            <p class="titulo">Avisem-me quando abrirem as candidaturas</p>
-            <div class="campo">
-              <label for="nome">Nome <span class="opcional">(opcional)</span></label>
-              <input id="nome" name="nome" type="text" autocomplete="given-name">
-            </div>
-            <div class="campo">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" required autocomplete="email" inputmode="email" aria-invalid="false" data-error="email-erro">
-              <p class="erro" id="email-erro"></p>
-            </div>
-            <label class="consentimento">
-              <input type="checkbox" name="consentimento" id="consentimento" required aria-invalid="false" data-error="consent-erro">
-              <span>Aceito que o Equilibra use o meu email só para me avisar da abertura das candidaturas.</span>
-            </label>
-            <p class="erro" id="consent-erro" style="margin-top: var(--s-2)"></p>
-            <button class="botao" type="submit">Entrar na lista de espera</button>
-            <p class="estado" id="estado" role="status"></p>
-          </div>
-          <div class="feito" id="feito" tabindex="-1" hidden>
-            <p class="mao">obrigada</p>
-            <p class="titulo">Estás na lista</p>
-            <p>Em janeiro, no dia em que as candidaturas abrirem, recebes um email nosso.</p>
-          </div>
-        </form>
+    <section class="section waitlist" id="lista" aria-labelledby="lista-titulo">
+      <div class="wrap centre">
+        <p class="eyebrow">Lista de espera · 1.ª edição</p>
+        <h2 id="lista-titulo">Queres saber <em>quando abrimos?</em></h2>
+        <p>As candidaturas abrem em janeiro de 2027. Deixa-nos o teu contacto para receberes as novidades do Equilibra por email.</p>
+        <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSfuv50DEV7VacJT4JKWCRe5i0sqmjuUhTalu-mvACW2w2DcAQ/viewform" target="_blank" rel="noopener noreferrer">Entrar na lista de espera <svg aria-hidden="true"><use href="#diag"/></svg><span class="sr"> (abre o formulário numa nova janela)</span></a>
+        <p class="muted">O formulário abre no Google Forms. Entrar na lista é gratuito e não reserva um lugar.</p>
       </div>
     </section>
   </main>
 
-  <footer class="rodape">
-    <div class="contentor">
-      <div class="rodape-grelha">
-        <div><img src="img/marca/logo-vertical.png" alt="Equilibra · Nutrição, Psicologia, Movimento · com Lisa Bompastor e Sara Lucas" loading="lazy"></div>
-        <div>
-          <p class="rotulo">Programa</p>
-          <ul><li><a href="#metodo">O método</a></li><li><a href="#inclui">O que inclui</a></li><li><a href="#valor">Valor</a></li><li><a href="#perguntas">Perguntas</a></li></ul>
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <a href="#inicio" class="brand"><img src="img/marca/logo-horizontal.png" width="562" height="138" loading="lazy" alt="Equilibra, voltar ao início"></a>
+        <div class="footer-links">
+          <a href="#inclui">O que inclui</a>
+          <a href="#quem">A equipa</a>
+          <a href="#calendario">Calendário</a>
+          <a href="#valor">Investimento</a>
+          <a href="#perguntas">Dúvidas</a>
+          <a href="https://www.lisabompastor.com/contato" target="_blank" rel="noopener noreferrer">Contacto</a>
         </div>
-        <div>
-          <p class="rotulo">Contacto</p>
-          <!-- POR CONFIRMAR: email e Instagram do Equilibra, política de privacidade e termos. -->
-          <ul><li><a href="https://www.lisabompastor.com" target="_blank" rel="noopener">Lisa Bompastor</a></li></ul>
-        </div>
+        <a class="to-top" href="#inicio" aria-label="Voltar ao início"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-      <!-- POR CONFIRMAR: nome de quem fotografou o ensaio de dez 2026 (sofá, tapete, caderno), para o crédito. -->
-      <p class="fim">© 2026 Equilibra · Lisa Bompastor e Sara Lucas. Fotografias de grupo e de movimento: Lisa Bompastor.</p>
+      <div class="credits">
+        <p>© Equilibra · Lisa Bompastor e Sara Lucas</p>
+        <details>
+          <summary>Privacidade e contactos</summary>
+          <p>Este site não usa cookies de publicidade nem ferramentas de análise. O formulário de interesse é alojado no Google Forms. Ao abri-lo, aplicam-se as <a href="https://policies.google.com/privacy?hl=pt-PT" target="_blank" rel="noopener noreferrer">regras de privacidade da Google</a>.</p>
+          <p>Com a tua autorização, Lisa Bompastor e Sara Lucas usam o teu nome e email para te enviar informações sobre o Equilibra. Podes retirar a autorização a qualquer momento. Para esclarecer dúvidas ou pedir a remoção dos teus dados, podes responder ao email que receberes ou contactar a Lisa através do <a href="https://www.lisabompastor.com/contato" target="_blank" rel="noopener noreferrer">seu site</a>.</p>
+        </details>
+      </div>
     </div>
   </footer>
-
-<script>
-  // Encontros de grupo (calendário oficial da 1.ª edição)
-  const encontros = [
-    ['11 fev', 'Abertura', 'Lisa e Sara'],
-    ['18 fev', 'Saúde metabólica e alimentação', 'Sara'],
-    ['25 fev', 'Emoções e relação com a comida', 'Lisa'],
-    ['4 mar', 'Hábitos alimentares', 'Sara'],
-    ['11 mar', 'Padrões e comportamentos', 'Lisa'],
-    ['18 mar', 'Bem-estar digestivo e inchaço', 'Sara'],
-    ['25 mar', 'Pausa, sem encontro', ''],
-    ['1 abr', 'Motivação e mudança', 'Lisa'],
-    ['8 abr', 'Nutrição e energia', 'Sara'],
-    ['15 abr', 'Relação com o corpo e autocuidado', 'Lisa'],
-    ['22 abr', 'Autonomia alimentar', 'Sara'],
-    ['29 abr', 'Sustentar novos hábitos', 'Lisa'],
-    ['6 mai', 'Integração e encerramento', 'Lisa e Sara'],
-  ];
-  const cor = { 'Sara': 'var(--oliva)', 'Lisa': 'var(--terracota)', 'Lisa e Sara': 'var(--champanhe)' };
-
-  // Bento: o calendário inteiro, parado; a cor diz quem conduz cada encontro
-  document.getElementById('carrossel').innerHTML = encontros.map(([d, t, q]) => q
-    ? `<li><span class="data">${d}</span><span>${t}</span><span class="q" style="--cor:${cor[q]}">${q}</span></li>`
-    : `<li class="pausa"><span class="data">${d}</span><span>${t}</span><span></span></li>`).join('');
-
-  // Bento: 12 semanas × 2 treinos
-  document.getElementById('semanas').innerHTML = Array.from({ length: 12 }, (_, s) =>
-    `<span><i style="--i:${s * 2}"></i><i style="--i:${s * 2 + 1}"></i></span>`).join('');
-
-  // Menu no telemóvel
-  const topoEl = document.getElementById('topo'), menuBotao = document.getElementById('menu-botao');
-  const abrirMenu = (on) => { topoEl.classList.toggle('menu-aberto', on); menuBotao.setAttribute('aria-expanded', String(on)); };
-  menuBotao.addEventListener('click', () => abrirMenu(menuBotao.getAttribute('aria-expanded') !== 'true'));
-  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => abrirMenu(false)));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menuBotao.getAttribute('aria-expanded') === 'true') { abrirMenu(false); menuBotao.focus(); } });
-
-  // Fio do cabeçalho: um sentinela em vez de ouvir o scroll
-  const sentinela = document.createElement('div');
-  sentinela.style.cssText = 'position:absolute;top:0;height:8px;width:1px';
-  document.body.prepend(sentinela);
-  new IntersectionObserver(([e]) => document.getElementById('topo').classList.toggle('fio', !e.isIntersecting)).observe(sentinela);
-
-  // Formulário: erros por baixo de cada campo, estado a carregar, sucesso e falha
-  const form = document.getElementById('aviso'), estado = document.getElementById('estado');
-  const email = form.email, consent = form.consentimento;
-  const erroEmail = document.getElementById('email-erro'), erroConsent = document.getElementById('consent-erro');
-  // aria-describedby só aponta para o erro enquanto ele existe
-  const marcar = (campo, erroEl, texto) => {
-    erroEl.textContent = texto;
-    campo.setAttribute('aria-invalid', String(!!texto));
-    if (texto) campo.setAttribute('aria-describedby', erroEl.id); else campo.removeAttribute('aria-describedby');
-  };
-  const validar = () => {
-    const okEmail = email.validity.valid, okConsent = consent.checked;
-    marcar(email, erroEmail, okEmail ? '' : (email.value ? 'Este email não parece estar completo.' : 'Escreve o teu email.'));
-    marcar(consent, erroConsent, okConsent ? '' : 'Precisamos da tua autorização para te escrever.');
-    return okEmail && okConsent;
-  };
-  email.addEventListener('input', () => { if (email.getAttribute('aria-invalid') === 'true' && email.validity.valid) marcar(email, erroEmail, ''); });
-  consent.addEventListener('change', () => { if (consent.checked) marcar(consent, erroConsent, ''); });
-  email.addEventListener('blur', () => { if (email.value) validar(); });
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault(); estado.textContent = '';
-    if (!validar()) { (email.validity.valid ? consent : email).focus(); return; }
-    const botao = form.querySelector('button');
-    botao.setAttribute('aria-busy', 'true');
-    try {
-      const endpoint = form.dataset.endpoint;
-      if (!endpoint) { await new Promise(r => setTimeout(r, 700)); throw new Error('sem-servico'); }
-      const r = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      if (!r.ok) throw new Error();
-      document.getElementById('form-campos').hidden = true;
-      const feito = document.getElementById('feito');
-      feito.hidden = false; feito.focus(); // o botão desapareceu: o foco passa para a confirmação
-    } catch (err) {
-      estado.textContent = err.message === 'sem-servico'
-        ? 'Pré-visualização: o formulário ainda não está ligado a um serviço de email.'
-        : 'Não conseguimos guardar o teu email. Tenta outra vez daqui a pouco.';
-    } finally { botao.removeAttribute('aria-busy'); }
-  });
-</script>
 </body>
 </html>
