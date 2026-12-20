@@ -266,8 +266,6 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
 .calendar {background:var(--cream)}
 .calendar .split {grid-template-columns:.9fr 1.1fr;align-items:start}
 .calendar h2 span,.calendar h2 em {white-space:nowrap}
-.calendar .download {margin-top:1.7rem}
-.calendar .download svg {width:1.18rem}
 .muted {font-size:.95rem;margin-top:.85rem;color:#6b6258;line-height:1.45}
 .filters {display:flex;border-bottom:1px solid #d3c8b6}
 .filters button {flex:1;position:relative;padding:.25rem .4rem 1rem;min-height:44px;color:var(--text);line-height:1.25}
@@ -376,7 +374,6 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
   .people h3 {margin-top:1.45rem}
   .people .role {margin:.3rem 0 1rem;font-size:.8rem}
   .people details {margin-top:1rem}
-  .calendar .download {margin-top:1.3rem}
   .schedule section {padding-top:1.4rem}
   .schedule h3 {font-size:1.85rem}
   .schedule tbody th {width:4.15rem;font-size:.83rem;padding-top:1.04rem}
