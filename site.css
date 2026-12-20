@@ -156,7 +156,6 @@ nav a:hover::before,nav [aria-current]::before {transform:scaleX(1)}
   .hero .eyebrow {font-size:.7rem;gap:.5em}
   .hero h1 {margin-block:1.3rem}
   .gallery {left:45.25%}
-  .portraits img:nth-child(2) {object-position:46% center}
   .hero .actions {gap:.85rem}
   .paint {left:-8%}
   .hero .actions a {font-size:.95rem}
