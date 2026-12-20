@@ -20,7 +20,7 @@
   <link rel="preload" href="fonts/cormorant-500i.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/gidole.woff2" as="font" type="font/woff2" crossorigin>
   <noscript><style>.toggle{visibility:hidden}.gallery .portraits img:not(.current){display:none}</style></noscript>
-  <link rel="stylesheet" href="site.css?v=calendario-2027">
+  <link rel="stylesheet" href="site.css?v=temas-2027">
   <script src="site.js" defer></script>
 </head>
 <body id="inicio">
@@ -159,7 +159,7 @@
           <article>
             <span class="big">12</span><h3>encontros de grupo</h3>
             <p>Às quintas-feiras, às 21h, reunimo-nos durante 45 minutos para partilhar experiências e esclarecer dúvidas num grupo de 8 a 14 pessoas.</p>
-            <a href="#calendario" class="link">Ver datas dos encontros <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#calendario" class="link">Ver datas e temas <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </article>
         </div>
         <div class="support">
@@ -209,8 +209,8 @@
           <p class="eyebrow">Calendário · 2027</p>
           <h2 id="calendario-titulo"><span>À quinta-feira,</span> <em>às 21h.</em></h2>
           <p>São 12 encontros online de 45 minutos. No primeiro e no último, estamos as duas contigo. Nos restantes, vamos alternando.</p>
-          <p class="themes">Falamos de alimentação, emoções e movimento a partir de situações do teu dia a dia. Adaptamos os temas às necessidades do grupo.</p>
-          <a class="link download" href="equilibra-2027.ics?v=2" download="equilibra-2027.ics">Guardar os 12 encontros <svg aria-hidden="true"><use href="#download"/></svg></a>
+          <p class="themes">Falamos de alimentação, emoções e movimento a partir de situações do teu dia a dia.</p>
+          <a class="link download" href="equilibra-2027.ics?v=3" download="equilibra-2027.ics">Guardar os 12 encontros <svg aria-hidden="true"><use href="#download"/></svg></a>
           <p class="muted">Ficheiro de calendário (.ics) · Hora de Portugal continental</p>
         </div>
         <div class="agenda">
@@ -222,55 +222,91 @@
           </div>
           <div class="schedule" aria-live="polite">
             <section data-events="02" aria-label="Fevereiro">
-              <table>
-                <thead>
-                  <tr><th scope="col">Data</th><th scope="col">Quem orienta</th></tr>
-                </thead>
+              <h3 id="mes-02">Conhecer e <em>compreender</em></h3>
+              <table aria-labelledby="mes-02">
+                <thead class="sr"><tr><th scope="col">Data</th><th scope="col">Encontro</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><time datetime="2027-02-11">11 de fevereiro</time></th><td>Lisa e Sara</td></tr>
-                  <tr><th scope="row"><time datetime="2027-02-18">18 de fevereiro</time></th><td>Sara</td></tr>
-                  <tr><th scope="row"><time datetime="2027-02-25">25 de fevereiro</time></th><td>Lisa</td></tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-02-11"><span aria-hidden="true">11 fev</span><span class="sr">11 de fevereiro</span></time></th>
+                    <td>O nosso ponto de partida<span class="guide">Com a Lisa e a Sara</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-02-18"><span aria-hidden="true">18 fev</span><span class="sr">18 de fevereiro</span></time></th>
+                    <td>Alimentação e bem-estar<span class="guide">Com a Sara</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-02-25"><span aria-hidden="true">25 fev</span><span class="sr">25 de fevereiro</span></time></th>
+                    <td>A nossa relação emocional com a comida<span class="guide">Com a Lisa</span></td>
+                  </tr>
                 </tbody>
               </table>
             </section>
             <section data-events="03" aria-label="Março">
-              <table>
-                <thead>
-                  <tr><th scope="col">Data</th><th scope="col">Quem orienta</th></tr>
-                </thead>
+              <h3 id="mes-03">Explorar e <em>transformar</em></h3>
+              <table aria-labelledby="mes-03">
+                <thead class="sr"><tr><th scope="col">Data</th><th scope="col">Encontro</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><time datetime="2027-03-04">4 de março</time></th><td>Sara</td></tr>
-                  <tr><th scope="row"><time datetime="2027-03-11">11 de março</time></th><td>Lisa</td></tr>
-                  <tr><th scope="row"><time datetime="2027-03-18">18 de março</time></th><td>Sara</td></tr>
-                  <tr class="pause"><th scope="row"><time datetime="2027-03-25">25 de março</time></th><td>Sem encontro</td></tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-03-04"><span aria-hidden="true">4 mar</span><span class="sr">4 de março</span></time></th>
+                    <td>Hábitos alimentares e estilo de vida<span class="guide">Com a Sara</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-03-11"><span aria-hidden="true">11 mar</span><span class="sr">11 de março</span></time></th>
+                    <td>A história por detrás dos nossos padrões<span class="guide">Com a Lisa</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-03-18"><span aria-hidden="true">18 mar</span><span class="sr">18 de março</span></time></th>
+                    <td>Escutar os sinais do corpo<span class="guide">Com a Sara</span></td>
+                  </tr>
+                  <tr class="pause">
+                    <th scope="row"><time datetime="2027-03-25"><span aria-hidden="true">25 mar</span><span class="sr">25 de março</span></time></th>
+                    <td>Pausa</td>
+                  </tr>
                 </tbody>
               </table>
             </section>
             <section data-events="04" aria-label="Abril">
-              <table>
-                <thead>
-                  <tr><th scope="col">Data</th><th scope="col">Quem orienta</th></tr>
-                </thead>
+              <h3 id="mes-04">Integrar e <em>consolidar</em></h3>
+              <table aria-labelledby="mes-04">
+                <thead class="sr"><tr><th scope="col">Data</th><th scope="col">Encontro</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><time datetime="2027-04-01">1 de abril</time></th><td>Lisa</td></tr>
-                  <tr><th scope="row"><time datetime="2027-04-08">8 de abril</time></th><td>Sara</td></tr>
-                  <tr><th scope="row"><time datetime="2027-04-15">15 de abril</time></th><td>Lisa</td></tr>
-                  <tr><th scope="row"><time datetime="2027-04-22">22 de abril</time></th><td>Sara</td></tr>
-                  <tr><th scope="row"><time datetime="2027-04-29">29 de abril</time></th><td>Lisa</td></tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-04-01"><span aria-hidden="true">1 abr</span><span class="sr">1 de abril</span></time></th>
+                    <td>Motivação e processos de mudança<span class="guide">Com a Lisa</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-04-08"><span aria-hidden="true">8 abr</span><span class="sr">8 de abril</span></time></th>
+                    <td>Nutrição, energia e vitalidade<span class="guide">Com a Sara</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-04-15"><span aria-hidden="true">15 abr</span><span class="sr">15 de abril</span></time></th>
+                    <td>Habitar o corpo e cuidar de si<span class="guide">Com a Lisa</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-04-22"><span aria-hidden="true">22 abr</span><span class="sr">22 de abril</span></time></th>
+                    <td>Autonomia e prazer na alimentação<span class="guide">Com a Sara</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-04-29"><span aria-hidden="true">29 abr</span><span class="sr">29 de abril</span></time></th>
+                    <td>A dimensão emocional da mudança<span class="guide">Com a Lisa</span></td>
+                  </tr>
                 </tbody>
               </table>
             </section>
             <section data-events="05" aria-label="Maio">
-              <table>
-                <thead>
-                  <tr><th scope="col">Data</th><th scope="col">Quem orienta</th></tr>
-                </thead>
+              <h3 id="mes-05">Dar <em>continuidade</em></h3>
+              <table aria-labelledby="mes-05">
+                <thead class="sr"><tr><th scope="col">Data</th><th scope="col">Encontro</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row"><time datetime="2027-05-06">6 de maio</time></th><td>Lisa e Sara</td></tr>
+                  <tr>
+                    <th scope="row"><time datetime="2027-05-06"><span aria-hidden="true">6 mai</span><span class="sr">6 de maio</span></time></th>
+                    <td>Integração e novos caminhos<span class="guide">Com a Lisa e a Sara</span></td>
+                  </tr>
                 </tbody>
               </table>
             </section>
           </div>
+          <p class="muted theme-note">Os temas apresentados são orientadores e poderão ser ajustados de acordo com o percurso e as necessidades do grupo.</p>
         </div>
       </div>
     </section>
