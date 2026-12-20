@@ -265,7 +265,7 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
 
 /* Calendário */
 .calendar {background:var(--cream)}
-.calendar .split {grid-template-columns:.82fr 1.18fr;align-items:start}
+.calendar .split {grid-template-columns:1fr 1fr;align-items:start}
 .calendar h2 span,.calendar h2 em {white-space:nowrap}
 .calendar .download {margin-top:1.7rem}
 .calendar .download svg {width:1.18rem}
@@ -275,14 +275,15 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
 .filters button::after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--olive);transform:scaleX(0);transition:transform .28s var(--ease)}
 .filters button[aria-pressed=true] {color:var(--moss)}
 .filters button[aria-pressed=true]::after,.filters button:hover::after {transform:scaleX(1)}
-.schedule {min-height:24.6rem}
-.schedule section {padding-top:2rem}
-.schedule p {font-size:1.07rem;margin-top:.8rem}
-.schedule ul {margin-top:1.5rem}
-.schedule li {display:grid;align-items:center;grid-template-columns:4.5rem 1fr auto;gap:.8rem;border-top:1px solid var(--line);font-size:1.1rem;padding:.92rem 0;line-height:1.32}
-.schedule time {font-size:.96rem;text-transform:uppercase;letter-spacing:.05em;color:var(--olive)}
-.schedule small {font-size:.94rem;color:var(--brown)}
-.schedule .pause span {grid-column:span 2;color:#786950}
+.calendar .themes {margin-top:1rem}
+.schedule section {padding-top:1.75rem}
+.schedule table {width:100%;border-collapse:collapse;font-size:1.16rem;line-height:1.36}
+.schedule th,.schedule td {text-align:left;font-weight:400;padding:1rem 0;border-bottom:1px solid var(--line)}
+.schedule thead th {font-size:.82rem;text-transform:uppercase;letter-spacing:.13em;color:var(--olive);padding:0 0 .8rem}
+.schedule tr>:last-child {text-align:right;padding-left:.6rem}
+.schedule tbody th {color:var(--ink)}
+.schedule td {color:var(--moss)}
+.schedule .pause td {color:#766553;font-size:.95em}
 
 /* Inscrição */
 .value img {object-fit:cover;aspect-ratio:1.02;object-position:center;border-radius:.5rem 45% .5rem .5rem}
@@ -324,7 +325,7 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
   .figures p,.support p,.people p:not(.role) {font-size:1.075rem}
   .prices {gap:1.55rem}
   .prices>div+div {padding-left:1.55rem}
-  .schedule li {grid-template-columns:3.7rem 1fr auto;gap:.6rem;font-size:1.04rem}
+  .schedule table {font-size:1.075rem}
   .waitlist::after {bottom:-45%;right:-31%}
   .method-art {aspect-ratio:4/4.55}
   .footer-main .brand {width:11.2rem}
@@ -347,7 +348,6 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
   .footer-main {display:grid;grid-template-columns:1fr auto;row-gap:1.75rem;padding-block:2.5rem}
   .footer-links {order:3;grid-column:1/-1}
   .footer-links {gap:.9rem;font-size:.92rem}
-  .schedule time,.schedule small {font-size:.86rem}
 }
 @media(max-width:760px) {
   .split,.calendar .split,.questions .split,.figures,.people,.support {grid-template-columns:1fr;gap:2.5rem}
@@ -377,9 +377,9 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
   .people .role {margin:.3rem 0 1rem;font-size:.8rem}
   .people details {margin-top:1rem}
   .calendar .download {margin-top:1.3rem}
-  .schedule {min-height:0}
-  .schedule h3 {font-size:1.8rem}
-  .schedule li {grid-template-columns:3.15rem 1fr auto;font-size:1rem;gap:.42rem}
+  .schedule section {padding-top:1.4rem}
+  .schedule th,.schedule td {padding-block:.87rem}
+  .schedule thead th {font-size:.77rem;padding-top:0}
   .filters button {font-size:1rem;padding-inline:.1rem}
   .value img {aspect-ratio:1.42;order:2}
   .prices {gap:1.6rem;margin-block:1.55rem}
