@@ -259,6 +259,8 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
 .role {color:var(--olive);font-size:.87rem;letter-spacing:.14em;text-transform:uppercase;margin:.48rem 0 1.2rem}
 .people article {display:flex;flex-direction:column;align-items:flex-start}
 .people details {width:100%;margin-top:1.45rem;border-bottom:0}
+.profile-links {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem 1.5rem}
+.profile-links .link {white-space:nowrap}
 .people summary {font-size:1.1rem;padding-block:1rem}
 .people summary::after,.credits summary::after {width:.95rem;height:.95rem}
 
