@@ -226,7 +226,7 @@ nav a:hover::before,nav [aria-current]::before {transform:scaleX(1)}
 .method-art img {position:absolute;inset:0;height:100%;border-radius:inherit;object-fit:cover;opacity:0;transition:opacity .55s}
 .method-art img:first-child {object-position:39% center}
 .method-art img:nth-child(2) {object-position:43% center}
-.method-art img:nth-child(3) {object-position:center 25%}
+.method-art img:nth-child(3) {object-position:center 64%}
 .method-art img.current {opacity:1}
 details {border-top:1px solid var(--line)}
 details:last-child {border-bottom:1px solid var(--line)}
@@ -358,7 +358,7 @@ details p {padding-bottom:1.45rem;font-size:1.09rem;line-height:1.55}
   .method-art {width:100%;aspect-ratio:1.45;border-radius:44% 44% .38rem .38rem / 50% 50% .38rem .38rem}
   .method-art::before {inset:-.55rem .5rem .55rem -.5rem}
   .method-art img:nth-child(2) {object-position:center}
-  .method-art img:nth-child(3) {object-position:center 24%}
+  .method-art img:nth-child(3) {object-position:center 82%}
   .areas {margin-top:1.4rem}
   .centre .eyebrow::before,.centre .eyebrow::after {width:1.55rem;margin-inline:.25rem}
   .figures {margin:2.5rem 0 1.75rem;gap:0}
